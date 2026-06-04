@@ -1,0 +1,84 @@
+<section class="section"
+  {% if section.settings.background_image != blank %}
+    style="background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');"
+  {% endif %}
+>
+  <div class="section-overlay"></div>
+
+  {% if section.settings.watermark_logo != blank %}
+    <div class="section-watermark" aria-hidden="true">
+      <img src="{{ section.settings.watermark_logo | image_url: width: 1400 }}" alt="">
+    </div>
+  {% endif %}
+
+  <div class="container section-content">
+    <div class="section-header">
+      <h2>{{ section.settings.heading }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p class="section-subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="proof-strip">
+      {% if section.settings.proof_1 != blank %}<div class="proof-item">{{ section.settings.proof_1 }}</div>{% endif %}
+      {% if section.settings.proof_2 != blank %}<div class="proof-item">{{ section.settings.proof_2 }}</div>{% endif %}
+      {% if section.settings.proof_3 != blank %}<div class="proof-item">{{ section.settings.proof_3 }}</div>{% endif %}
+      {% if section.settings.proof_4 != blank %}<div class="proof-item">{{ section.settings.proof_4 }}</div>{% endif %}
+      {% if section.settings.proof_5 != blank %}<div class="proof-item">{{ section.settings.proof_5 }}</div>{% endif %}
+      {% if section.settings.proof_6 != blank %}<div class="proof-item">{{ section.settings.proof_6 }}</div>{% endif %}
+      {% if section.settings.proof_7 != blank %}<div class="proof-item">{{ section.settings.proof_7 }}</div>{% endif %}
+
+    </div>
+
+    <div class="why-grid">
+      {% for block in section.blocks %}
+        <div class="why-item glass glass-pad" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.cta_text != blank %}
+      <div style="margin-top:24px;">
+        <a class="btn-primary" href="{{ section.settings.cta_link | default: '/pages/contact' }}">{{ section.settings.cta_text }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Choose Us",
+  "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background image (optional)" },
+    { "type": "image_picker", "id": "watermark_logo", "label": "Watermark logo (optional)" },
+
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why Choose Nissle Security" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "We’re not just a provider — we’re a risk mitigation partner focused on preventing incidents and protecting operations." },
+
+    { "type": "text", "id": "proof_1", "label": "Proof item 1", "default": "Licensed • Insured • Bonded" },
+    { "type": "text", "id": "proof_2", "label": "Proof item 2", "default": "24/7 Dispatch & Coverage" },
+    { "type": "text", "id": "proof_3", "label": "Proof item 3", "default": "Rapid Deployment" },
+    { "type": "text", "id": "proof_4", "label": "Proof item 4", "default": "Incident Reporting & Oversight" },
+    { "type": "text", "id": "proof_5", "label": "Proof item 5", "default": "24/7 Dispatch & Coverage" },
+    { "type": "text", "id": "proof_6", "label": "Proof item 6", "default": "Rapid Deployment" },
+    { "type": "text", "id": "proof_7", "label": "Proof item 7", "default": "Incident Reporting & Oversight" },
+
+    { "type": "text", "id": "cta_text", "label": "CTA Text", "default": "Book a 15-Minute Consultation" },
+    { "type": "url", "id": "cta_link", "label": "CTA Link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Differentiator",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Response-Time Focused" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "We respond before small issues become major incidents — with clear escalation and real accountability." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Why Choose Us", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }]
+}
+{% endschema %}

@@ -1,0 +1,83 @@
+<section class="section">
+  <div class="container section-content">
+    <div class="glass">
+
+      {% if section.settings.show_badge %}
+        <div class="proof-item" style="display:inline-flex;margin-bottom:18px;">
+          {{ section.settings.badge_text }}
+        </div>
+      {% endif %}
+
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="section-subheading">{{ section.settings.subheading }}</p>
+
+      <div class="contact-wrapper">
+        {% form 'contact' %}
+
+          {{ form.errors | default_errors }}
+
+          <input type="text" name="contact[name]" placeholder="Full Name" required>
+          <input type="text" name="contact[company]" placeholder="Company Name">
+          <input type="email" name="contact[email]" placeholder="Email Address" required>
+          <input type="tel" name="contact[phone]" placeholder="Phone Number">
+
+          <select name="contact[service]">
+            <option value="">Service Type</option>
+            <option>Infrastrucure Harderning</option>
+            <option>Risk Assessment</option>
+            <option>Incident Response</option>
+            <option>Security Consulting</option>
+            <option>Monitoring & Response</option>
+            <option>Firewall Configuration</option>
+            <option>Email Security Configuration</option>
+            <option>Other</option>
+          </select>
+
+          <textarea name="contact[body]" rows="5" placeholder="Brief description of your security needs"></textarea>
+
+          <button type="submit" class="btn-primary">
+            {{ section.settings.button_text }}
+          </button>
+
+        {% endform %}
+      </div>
+
+      <div style="margin-top:30px;">
+        <h3>{{ section.settings.direct_contact_title }}</h3>
+        <p>{{ section.settings.region_text }}</p>
+        <p>{{ section.settings.availability_text }}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+    { "type": "image_picker", "id": "watermark_logo", "label": "Watermark logo (optional)" },
+
+    { "type": "checkbox", "id": "show_badge", "label": "Show 15-minute badge", "default": true },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "15-minute consultation" },
+
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Request a Security Consultation" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Discuss your security requirements with our team. Discreet. Professional. Confidential." },
+
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Request consultation" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "Thank you. We will respond shortly." },
+
+    { "type": "text", "id": "direct_contact_title", "label": "Direct contact title", "default": "Direct Contact" },
+    { "type": "text", "id": "region_text", "label": "Region text", "default": "DACH (Germany)" },
+    { "type": "text", "id": "availability_text", "label": "Availability text", "default": "24/7 Response" },
+
+    { "type": "text", "id": "phone", "label": "Phone (optional)", "default": "+49" },
+    { "type": "text", "id": "email", "label": "Email (optional)", "default": "info@nissle-security.com" },
+
+    { "type": "checkbox", "id": "show_whatsapp", "label": "Show WhatsApp button (Germany)", "default": true },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (Germany, include country code)", "default": "+49" }
+  ],
+  "presets": [{ "name": "Contact Form" }]
+}
+{% endschema %}

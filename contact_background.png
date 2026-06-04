@@ -1,0 +1,529 @@
+/* =====================================================
+   ROOT + GLOBAL BACKGROUND SYSTEM
+===================================================== */
+
+:root {
+  --page-bg: none;
+  --card-bg: rgba(10,18,25,0.65);
+  --card-border: rgba(255,255,255,0.08);
+  --pill-bg: rgba(18,30,45,0.6);
+  --pill-border: rgba(192,192,192,0.25);
+  --silver-glow: rgba(192,192,192,0.6);
+}
+
+body{
+  margin:0;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color:#e5e7eb;
+  line-height:1.6;
+
+  background-color:#0F1315;
+  background-image:var(--page-bg);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+
+/* iOS fallback */
+@supports (-webkit-touch-callout:none){
+  body{ background-attachment:scroll; }
+}
+
+a{ text-decoration:none; color:inherit; }
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* =====================================================
+   SECTION SYSTEM
+===================================================== */
+
+.section{
+  position:relative;
+  padding:100px 0;
+  text-align:center;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(15,19,21,0.35);
+  z-index:0;
+}
+
+.section-content{
+  position:relative;
+  z-index:1;
+}
+
+/* =====================================================
+   UNIVERSAL CARD SYSTEM (ONE CARD PER SECTION)
+===================================================== */
+
+.glass{
+ background: rgba(10,18,25,0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 50px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-bottom: 40px;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.site-header{
+  background:rgba(10,18,30,0.6);
+  backdrop-filter:blur(12px);
+  padding:22px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo img{ height:110px; }
+
+/* NAV PILLS */
+
+.nav-list{
+  list-style:none;
+  display:flex;
+  gap:32px;
+  margin:0;
+  padding:0;
+}
+
+.nav-list > .nav-item > a{
+  padding:10px 18px;
+  border-radius:999px;
+  border:1px solid var(--pill-border);
+  background:var(--pill-bg);
+  transition:.3s ease;
+}
+
+.nav-list > .nav-item > a:hover{
+  box-shadow:
+    0 0 8px var(--silver-glow),
+    0 0 18px rgba(192,192,192,0.4);
+  border-color:silver;
+  color:#fff;
+}
+
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:calc(100% + 10px);
+  left:50%;
+  transform:translateX(-50%);
+  min-width:240px;
+  padding:12px;
+  list-style:none;
+
+  background:rgba(18,25,32,0.95);
+  border:1px solid var(--pill-border);
+  border-radius:14px;
+  backdrop-filter:blur(12px);
+
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:2s ease;
+}
+
+
+
+.nav-item:hover .dropdown{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.nav-item {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.dropdown a{
+  display:block;
+  padding:10px 12px;
+  border-radius:8px;
+}
+
+.dropdown a:hover{
+  background:rgba(255,255,255,0.06);
+}
+
+/* =====================================================
+   BUTTON SYSTEM
+===================================================== */
+
+.btn-primary{
+  background: #EEF3F7;
+  color:#2c3a42;
+  padding:12px 26px;
+  border-radius:30px;
+  font-weight:600;
+  transition:.3s ease;
+}
+
+.btn-primary:hover{
+  box-shadow:
+    0 0 10px var(--silver-glow),
+    0 0 22px rgba(192,192,192,0.5);
+  background:#ffffff;
+}
+
+.btn-secondary{
+  background:rgba(20,28,36,0.85);
+  border:1px solid var(--pill-border);
+  color:#e5e7eb;
+  padding:12px 26px;
+  border-radius:30px;
+  transition:.3s ease;
+}
+
+.btn-secondary:hover{
+  box-shadow:
+    0 0 10px var(--silver-glow),
+    0 0 22px rgba(192,192,192,0.5);
+  border-color:silver;
+}
+
+/* =====================================================
+   SERVICE PILLS
+===================================================== */
+
+.service-pills{
+  list-style:none;
+  padding:0;
+  margin:30px auto 0;
+  max-width:1000px;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.service-pill{
+  padding:12px 14px;
+  border-radius:999px;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-border);
+  backdrop-filter:blur(8px);
+  transition:.3s ease;
+}
+
+.service-pill:hover{
+  box-shadow:
+    0 0 8px var(--silver-glow),
+    0 0 18px rgba(192,192,192,0.4);
+  border-color:silver;
+}
+
+/* Responsive */
+@media (max-width:980px){
+  .service-pills{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:600px){
+  .service-pills{ grid-template-columns:1fr; }
+}
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+
+h1{ font-size:2rem; margin-bottom:14px; }
+h2{ font-size:2rem; margin-bottom:14px; }
+p{ color:rgba(255,255,255,0.85); }
+
+h1, h2, h3, h4, h5, h6{
+  font-family: "IBM Plex Sans", sans-serif;
+  letter-spacing: -0.01em;
+}
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer{
+  background:rgba(18,25,32,0.8);
+  backdrop-filter:blur(10px);
+  padding:60px 0;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.footer-copy{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-bottom:10px;
+}
+
+.footer-legal{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  font-size:0.85rem;
+  opacity:0.65;
+}
+
+.footer-legal a:hover{
+  opacity:1;
+}
+
+
+/* =====================================================
+   PATCH: STABILITY + NAV DROPDOWN + WATERMARK + FOOTER
+   Paste at END of base.css
+===================================================== */
+
+/* ---------- 1) Footer placement on short pages ---------- */
+html, body { height: 100%; }
+body{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#MainContent{ flex: 1 0 auto; }
+.site-footer{ margin-top: auto; }
+
+/* ---------- 2) Stop "duplicated background" on pages ----------
+   You are using BODY background per page (theme.liquid).
+   If any section still has inline background-image, it will look duplicated.
+*/
+.section[style*="background-image"]{
+  background-image: none !important;
+}
+
+/* ---------- 3) Restore watermark styling (Shopify setting can stay) ---------- */
+.section-watermark{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0; /* behind content */
+  width: min(60vw, 900px);
+}
+.section-watermark img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ensure section content is always above watermark */
+.section-content{ position: relative; z-index: 1; }
+
+.section-overlay{ display:none !important; }
+/* ---------- 4) Dropdown that doesn't disappear ----------
+   Fix: hover gap bridge + focus support
+*/
+.nav-item{ position: relative; }
+
+/* increase hover area under the top link */
+.nav-list > .nav-item{ padding-bottom: 12px; }
+
+/* dropdown placement (no hover gap) */
+.dropdown{
+  top: 100% !important;
+  margin-top: 6px;
+}
+
+/* invisible bridge so mouse can travel into dropdown */
+.dropdown::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+
+/* keep open on hover OR keyboard focus */
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ---------- 5) Dropdown items should look like buttons/pills ---------- */
+.dropdown a{
+  display: block;
+  padding: 10px 12px;
+  border-radius: 999px; /* pill */
+  background: rgba(18,30,45,0.55);
+  border: 1px solid rgba(192,192,192,0.18);
+  transition: .25s ease;
+}
+
+.dropdown a:hover{
+  background: rgba(18,30,45,0.75);
+  box-shadow: 0 0 8px rgba(192,192,192,0.45), 0 0 18px rgba(192,192,192,0.25);
+  border-color: rgba(220,220,220,0.55);
+}
+
+/* ---------- 6) More spacing between service pills and CTA button ---------- */
+.service-pills{ margin-bottom: 22px !important; }
+.cta-actions{ margin-top: 18px !important; }
+
+.cta-email{
+  margin-top:12px;
+  font-size:0.85rem;
+  opacity:0.7;
+}
+
+/* ---------- 7) "Proof items" should be pills too ---------- */
+.proof-strip{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 18px auto 0;
+  max-width: 1000px;
+}
+
+.proof-item{
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(18,30,45,0.55);
+  border: 1px solid rgba(192,192,192,0.18);
+  color: #e5e7eb;
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- 8) Contact page: centered, dark, not white ---------- */
+.contact-wrapper{
+  max-width: 820px;
+  margin: 26px auto 0;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-wrapper input,
+.contact-wrapper textarea,
+.contact-wrapper select{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(192,192,192,0.18);
+  background: rgba(18,30,45,0.55);
+  color: #e5e7eb;
+  outline: none;
+}
+
+.contact-wrapper input::placeholder,
+.contact-wrapper textarea::placeholder{
+  color: rgba(229,231,235,0.55);
+}
+
+/* contact submit button should NOT be white */
+.contact-wrapper .btn-primary{
+  background: rgba(18,30,45,0.85) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(192,192,192,0.25) !important;
+}
+
+.contact-wrapper .btn-primary:hover{
+  box-shadow: 0 0 10px rgba(192,192,192,0.6), 0 0 22px rgba(192,192,192,0.35) !important;
+  border-color: rgba(220,220,220,0.7) !important;
+}
+
+/* IBM Plex refinement */
+body{
+  letter-spacing: 0.01em;
+}
+
+h1{
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2{
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+h3{
+  font-weight: 500;
+}
+
+/* Legal pages: clean document layout */
+.legal-section::before{ background: rgba(15,19,21,0.25); }
+
+.legal-wrapper{
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 28px 24px;
+  background: rgba(10,18,25,0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.legal-title{
+  font-size: 28px;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+.legal-content{
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.88);
+}
+
+.legal-content p{ margin: 0 0 14px; }
+.legal-content h2{ margin: 26px 0 10px; font-size: 18px; }
+.legal-content ul{ margin: 10px 0 14px 18px; }
+.legal-content a{ text-decoration: underline; text-underline-offset: 3px; }
+
+.legal-content a[href^="mailto:"]{
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.9;
+}
+.legal-content a[href^="mailto:"]:hover{
+  opacity: 1;
+}
+
+
+/* =========================================
+   INDUSTRIES PAGE LAYOUT STABILITY
+   ========================================= */
+
+.page-industries .glass{
+  max-width:1100px;
+  margin:0 auto 40px auto;
+}
+
+.page-industries .section{
+  padding:100px 0;
+}
+
+
+.mobile-drawer{
+  display:none;
+}
+
+  .mobile-toggle{
+  display:none;
+}

@@ -1,0 +1,68 @@
+<section class="section cta-banner">
+  <div class="container section-content">
+    <div class="glass">
+
+      <h2>{{ section.settings.heading }}</h2>
+
+      {% if section.settings.subheading != blank %}
+        <p class="section-subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+      
+      <ul class="service-pills" role="list">
+        {% for i in (1..6) %}
+          {% assign key = 'pill_' | append: i %}
+          {% assign val = section.settings[key] %}
+          {% if val != blank %}
+            <li class="service-pill">{{ val }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+
+      <div class="cta-actions">
+        {% if section.settings.cta_text != blank %}
+          <a class="btn-primary" href="{{ section.settings.cta_link | default: '/pages/contact' }}">
+            {{ section.settings.cta_text }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.secondary_text != blank %}
+          <a class="btn-secondary" href="{{ section.settings.secondary_link | default: '/pages/contact' }}">
+            {{ section.settings.secondary_text }}
+          </a>
+        {% endif %}
+      </div>
+
+      {% if section.settings.microcopy != blank %}
+        <div class="cta-microcopy">{{ section.settings.microcopy }}</div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA Banner",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Don’t Wait for an Incident to Take Action" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Protect your people, property, and reputation with a security plan tailored to your risk profile." },
+
+    { "type": "header", "content": "Service Pills" },
+    { "type": "text", "id": "pill_1", "label": "Pill 1", "default": "Security Assessment" },
+    { "type": "text", "id": "pill_2", "label": "Pill 2", "default": "Email & Account Security" },
+    { "type": "text", "id": "pill_3", "label": "Pill 3", "default": "Endpoint Device Posture" },
+    { "type": "text", "id": "pill_4", "label": "Pill 4", "default": "Backup & Recovery" },
+    { "type": "text", "id": "pill_5", "label": "Pill 5", "default": "Infrastructure Hardening" },
+    { "type": "text", "id": "pill_6", "label": "Pill 6", "default": "Prioritized Roadmap" },
+
+    { "type": "text", "id": "cta_text", "label": "Primary CTA Text", "default": "Request a Free Security Assessment" },
+    { "type": "url", "id": "cta_link", "label": "Primary CTA Link" },
+
+    { "type": "text", "id": "secondary_text", "label": "Secondary CTA Text (optional)", "default": "Book a 15-Minute Consultation" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary CTA Link" },
+
+    { "type": "text", "id": "microcopy", "label": "Microcopy", "default": "Fast response • Clear reporting • Licensed professionals" }
+  ],
+  "presets": [{ "name": "CTA Banner" }]
+}
+{% endschema %}

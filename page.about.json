@@ -1,0 +1,56 @@
+<section
+  class="section"
+  {% if section.settings.background_image != blank %}
+    style="background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');"
+  {% endif %}
+>
+  <div class="section-overlay"></div>
+
+  {% if section.settings.watermark_logo != blank %}
+    <div class="section-watermark" aria-hidden="true">
+      <img src="{{ section.settings.watermark_logo | image_url: width: 1400 }}" alt="">
+    </div>
+  {% endif %}
+
+  <div class="container section-content">
+    <div class="glass glass-pad">
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading }}</h1>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="section-subheading">{{ section.settings.subheading }}</p>
+      
+      {% endif %}
+
+      <div class="page-content">
+        {{ page.content }}
+      </div>
+
+      {% if section.settings.cta_text != blank %}
+        <div style="margin-top:24px;">
+          <a href="{{ section.settings.cta_link | default: '/pages/contact' }}" class="btn-primary">
+            {{ section.settings.cta_text }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Page",
+  "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background Image (optional)" },
+    { "type": "image_picker", "id": "watermark_logo", "label": "Watermark Logo (optional)" },
+
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "place_holder" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "place_holder" },
+
+    { "type": "text", "id": "cta_text", "label": "CTA Text", "default": "Place_holder" },
+    { "type": "url", "id": "cta_link", "label": "CTA Link" }
+  ],
+  "presets": [{ "name": "Main Page" }]
+}
+{% endschema %}

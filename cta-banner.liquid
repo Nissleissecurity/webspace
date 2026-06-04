@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }}</title>
+  {{ content_for_header }}
+ <link href="{{ 'base.css' | asset_url }}" rel="stylesheet">
+ <link href="{{ 'mobile.css' | asset_url }}" rel="stylesheet" media="screen and (max-width: 768px)">
+</head>
+
+<body
+  class="{{ template.name }} template-{{ template | handle }} page-{{ page.handle }} template-suffix-{{ template.suffix }}"
+  style="
+    {% assign key = template.suffix | default: page.handle %}
+
+    {% if template.name == 'index' %}
+      --page-bg: url('{{ 'home_background.png' | asset_url }}');
+
+    {% elsif key == 'about' %}
+      --page-bg: url('{{ 'about_background.png' | asset_url }}');
+
+    {% elsif key == 'services' %}
+      --page-bg: url('{{ 'services_background.png' | asset_url }}');
+
+    {% elsif key == 'industry' or key == 'industries' %}
+      --page-bg: url('{{ 'industry_background.png' | asset_url }}');
+
+    {% elsif key == 'contact' %}
+      --page-bg: url('{{ 'contact_background.png' | asset_url }}');
+
+    {% else %}
+      --page-bg: url('{{ 'home_background.png' | asset_url }}');
+    {% endif %}
+  "
+>
+  {% section 'header' %}
+
+  <main id="MainContent">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+</body>
+</html>

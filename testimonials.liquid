@@ -1,0 +1,94 @@
+<header class="site-header">
+  <div class="container header-inner">
+
+    <div class="logo">
+      {% if section.settings.logo_image != blank %}
+        <a href="{{ routes.root_url }}">
+          <img src="{{ section.settings.logo_image | image_url: width: 260 }}" alt="{{ shop.name }}">
+        </a>
+      {% else %}
+        <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+      {% endif %}
+    </div>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+       {% assign menu_handle = section.settings.menu | default: 'main-menu' %}
+       {% for link in linklists[menu_handle].links %}
+          <li class="nav-item">
+            <a href="{{ link.url }}">{{ link.title }}</a>
+
+            {% if link.links != blank %}
+              <ul class="dropdown" role="menu" aria-label="{{ link.title }}">
+                {% for childlink in link.links %}
+                  <li role="none">
+                    <a role="menuitem" href="{{ childlink.url }}">{{ childlink.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="mobile-toggle">☰</div>
+
+
+    <div class="header-actions">
+      {% assign phone_val = section.settings.phone | strip %}
+      {% assign phone_label_val = section.settings.phone_label | strip %}
+
+      {% if phone_val != blank and phone_val != 'DISABLED' %}
+        <a class="header-phone" href="tel:{{ phone_val | replace: ' ', '' }}">
+          {% if phone_label_val != blank and phone_label_val != 'DISABLED' %}
+            {{ phone_label_val }}
+          {% else %}
+            {{ phone_val }}
+          {% endif %}
+        </a>
+      {% endif %}
+
+      {% if section.settings.cta_text != blank %}
+        <a href="{{ section.settings.cta_link | default: '/pages/contact' }}" class="btn-primary header-cta">
+          {{ section.settings.cta_text }}
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+</header>
+<div class="mobile-drawer">
+  <div class="mobile-drawer-inner">
+    {% assign menu_handle = section.settings.menu | default: 'main-menu' %}
+    {% for link in linklists[menu_handle].links %}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const toggle = document.querySelector(".mobile-toggle");
+  const drawer = document.querySelector(".mobile-drawer");
+
+  if(toggle){
+    toggle.addEventListener("click", function(){
+      drawer.classList.toggle("open");
+    });
+  }
+});
+</script>
+{% schema %}
+{
+  "name": "Header",
+ "settings": [
+  { "type": "image_picker", "id": "logo_image", "label": "Logo Image" },
+  { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+  { "type": "text", "id": "phone", "label": "Phone (optional)", "default": "DISABLED" },
+  { "type": "text", "id": "phone_label", "label": "Phone label (optional)", "default": "DISABLED" },
+  { "type": "text", "id": "cta_text", "label": "Header CTA Text", "default": "Speak with a Security Expert" },
+  { "type": "url", "id": "cta_link", "label": "Header CTA Link" }
+]
+}
+{% endschema %}

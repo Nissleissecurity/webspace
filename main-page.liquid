@@ -1,0 +1,48 @@
+<section class="section">
+  <div class="container section-content">
+    <div class="glass">
+
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="section-subheading">{{ section.settings.subheading }}</p>
+
+      <div class="faq-list">
+        {% for block in section.blocks %}
+          <details class="faq-item" {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question }}</summary>
+            <div class="faq-answer">
+              {{ block.settings.answer }}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background image (optional)" },
+    { "type": "image_picker", "id": "watermark_logo", "label": "Watermark logo (optional)" },
+
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Clear answers to common questions — so you can make the right security decision." },
+    { "type": "checkbox", "id": "enable_schema", "label": "Enable FAQ schema (SEO)", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Q&A",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How quickly can you deploy security personnel?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Deployment timelines depend on site requirements and coverage needs. We prioritize rapid deployment and can often mobilize quickly after assessment.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "qa" }, { "type": "qa" }, { "type": "qa" }, { "type": "qa" }] }]
+}
+{% endschema %}

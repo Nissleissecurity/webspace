@@ -1,0 +1,123 @@
+/* =====================================================
+   MOBILE ONLY — single source of truth
+   Applies ≤768px only
+===================================================== */
+@media screen and (max-width: 768px){
+
+  /* 1) Stop width+padding overflow on mobile ONLY */
+  *, *::before, *::after{
+    box-sizing: border-box;
+  } /* width now includes padding/border on mobile. */
+
+  /* 2) Prevent sideways scroll from any small overflow */
+  html, body{
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* 3) iOS/Safari background reliability */
+  body{
+    background-attachment: scroll !important;
+    background-size: cover !important;
+    background-position: center top !important;
+
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* 4) Section spacing */
+  .section{
+    padding: 60px 0;
+  }
+
+  /* 5) Keep your container margins (don’t force it to 100%) */
+  .container{
+    width: 92%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 6) Glass cards: fit viewport, centered, no overflow */
+  .glass{
+    width: 100%;
+    max-width: 720px;          /* optional; keeps it elegant on large phones */
+    margin: 0 auto 28px;
+    padding: 28px 18px;
+    border-radius: 16px;
+
+    overflow-wrap: anywhere;    /* prevents long strings/email from pushing */
+    word-break: break-word;     /* legacy support */
+  }
+
+  /* 7) Make sure media never overflows cards */
+  img, svg, video, iframe, canvas{
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 8) Buttons */
+  .btn-primary,
+  .btn-secondary{
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+
+  .cta-actions{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 9) Header mobile behavior */
+  .logo img{ height: 70px; }
+
+  .nav-list{ display: none !important; }
+  .dropdown{ display: none !important; }
+
+  .mobile-toggle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* 10) Drawer: transform-based (avoids off-screen overflow quirks) */
+  .mobile-drawer{
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: min(82vw, 340px);
+    height: 100vh;
+
+    padding: 40px 20px;
+    background: rgba(10,18,25,0.95);
+    backdrop-filter: blur(14px);
+
+    transform: translateX(105%);
+    transition: transform .25s ease;
+    z-index: 999;
+  }
+
+  .mobile-drawer.open{
+    transform: translateX(0);
+  }
+
+  .mobile-drawer-inner{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mobile-drawer-inner a{
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+}
